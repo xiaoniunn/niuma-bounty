@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "source": "frontend/src route + view action mapping",
+  "pages": [
+    {
+      "page": "Home",
+      "role": ["user", "employer"],
+      "commands": ["task.list", "task.detail"]
+    },
+    {
+      "page": "CreateTask",
+      "role": ["employer"],
+      "commands": ["task.create", "upload.text-ipfs", "auth.login"]
+    },
+    {
+      "page": "TaskDetail",
+      "role": ["user", "employer", "admin"],
+      "commands": ["task.detail", "task.upgrade", "task.cancel", "task.pause", "task.resume", "task.end", "task.withdraw-timeout", "bid.submit", "bid.cancel", "bid.select-winner", "dispute.create", "dispute.resolve"]
+    },
+    {
+      "page": "MyTasks",
+      "role": ["user", "employer"],
+      "commands": ["task.list", "task.withdraw-timeout"]
+    },
+    {
+      "page": "Profile",
+      "role": ["user", "employer"],
+      "commands": ["profile.update", "profile.bind-contact", "upload.image"]
+    },
+    {
+      "page": "Messages",
+      "role": ["user", "employer"],
+      "commands": ["message.conversations", "message.history", "message.read"]
+    },
+    {
+      "page": "MessageChat",
+      "role": ["user", "employer"],
+      "commands": ["message.history", "message.send", "message.read", "upload.image"]
+    },
+    {
+      "page": "Referral",
+      "role": ["user", "employer"],
+      "commands": ["referral.bind"]
+    },
+    {
+      "page": "Admin",
+      "role": ["admin"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    },
+    {
+      "page": "AccessControl",
+      "role": ["superadmin", "owner"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    },
+    {
+      "page": "OwnerPanel",
+      "role": ["owner"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    },
+    {
+      "page": "TokenManager",
+      "role": ["owner", "superadmin"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    },
+    {
+      "page": "CategoryManager",
+      "role": ["admin"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    },
+    {
+      "page": "Faucet",
+      "role": ["user"],
+      "commands": ["faucet.claim-gas"]
+    },
+    {
+      "page": "NiumaToken",
+      "role": ["owner", "niuma-admin"],
+      "commands": [],
+      "status": "excluded_admin_scope"
+    }
+  ],
+  "notes": [
+    "Commands mapped to backend/API equivalents for user/employer workflows (API or direct chain execution).",
+    "Admin and owner pages are intentionally excluded by request.",
+    "On-chain wallet-signature operations that are not exposed as backend API use api.call/custom integration.",
+    "Real successful chain verification completed for task/submission/dispute/bidding core paths; see testing-log.md.",
+    "Some commands are state-dependent and may revert by design (e.g., CannotAcceptTask, CannotCancel) when prerequisites are not met."
+  ]
+}
